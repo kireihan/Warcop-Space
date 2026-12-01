@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body text-coffee-text bg-coffee-cream;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-coffee-medium text-white px-4 py-2 rounded-lg font-medium hover:bg-coffee-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-coffee-cream border border-coffee-accent text-coffee-dark px-4 py-2 rounded-lg font-medium hover:bg-coffee-accent hover:text-white transition-colors;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors;
+  }
+  .input-field {
+    @apply w-full border border-coffee-accent rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-coffee-medium bg-white text-coffee-text;
+  }
+  .card {
+    @apply bg-white rounded-xl shadow-md overflow-hidden;
+  }
+  .badge-menunggu {
+    @apply bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-diproses {
+    @apply bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-selesai {
+    @apply bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+@media print {
+  .print-struk {
+    display: block !important;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: white;
+    z-index: 9999;
+    padding: 20px;
+  }
+  body * { visibility: hidden; }
+  .print-struk, .print-struk * { visibility: visible; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F5EBDD; }
+::-webkit-scrollbar-thumb { background: #C8A27A; border-radius: 3px; }
